@@ -10,7 +10,16 @@ def hf_model():
     model = GPT2LMHeadModel.from_pretrained("gpt2", attn_implementation="eager")
     return model.float().eval()
 
-
 @pytest.fixture(scope="session")
 def tokenizer():
     return GPT2TokenizerFast.from_pretrained("gpt2")
+
+@pytest.fixture(scope="session")
+def ours(hf_model):
+    """Our from-scratch GPT-2 with the reference weights copied in."""
+    from rlab.models.gpt2 import GPT2
+    from rlab.models.loading import load_gpt2_weights
+
+    model = GPT2()
+    load_gpt2_weights(model, hf_model.state_dict(), verbose=False)
+    return model.eval()
