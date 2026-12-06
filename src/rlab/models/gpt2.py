@@ -91,4 +91,47 @@ class Attention(nn.Module):
         return z @ self.W_O + self.b_O                                 # [B, T, D]
 
 
+class MLP(nn.Module):
+    """Position-wise feed-forward network: D -> F -> D with GELU in the middle."""
+
+    def __init__(self, cfg):
+        super().__init__()
+        D, F = cfg.d_model, cfg.d_mlp
+        self.W_in = nn.Parameter(torch.randn(D, F) * 0.02)      # [D, F]
+        self.b_in = nn.Parameter(torch.zeros(F))                # [F]
+        self.W_out = nn.Parameter(torch.randn(F, D) * 0.02)     # [F, D]
+        self.b_out = nn.Parameter(torch.zeros(D))               # [D]
+        self.hook_pre = HookPoint()      # [B, T, F]  before GELU
+        self.hook_post = HookPoint()     # [B, T, F]  after GELU
+
+    def forward(self, x):
+        pre = self.hook_pre(x @ self.W_in + self.b_in)
+        post = self.hook_post(gelu_new(pre))
+        return post @ self.W_out + self.b_out
+
+
+class TransformerBlock(nn.Module):
+    """One layer. It ADDS an attention output and an MLP output to the residual stream."""
+
+    def __init__(self, cfg):
+        super().__init__()
+        self.ln1 = LayerNorm(cfg.d_model, cfg.eps)
+        self.attn = Attention(cfg)
+        self.ln2 = LayerNorm(cfg.d_model, cfg.eps)
+        self.mlp = MLP(cfg)
+        self.hook_resid_pre = HookPoint()     # [B, T, D]  stream entering the block
+        self.hook_attn_out = HookPoint()      # [B, T, D]  attention output, before it is added
+        self.hook_resid_mid = HookPoint()     # [B, T, D]  stream after adding attention
+        self.hook_mlp_out = HookPoint()       # [B, T, D]  MLP output, before it is added
+        self.hook_resid_post = HookPoint()    # [B, T, D]  stream after adding the MLP
+
+    def forward(self, resid):
+        resid_pre = self.hook_resid_pre(resid)
+        attn_out = self.hook_attn_out(self.attn(self.ln1(resid_pre)))
+        resid_mid = self.hook_resid_mid(resid_pre + attn_out)
+        mlp_out = self.hook_mlp_out(self.mlp(self.ln2(resid_mid)))
+        resid_post = self.hook_resid_post(resid_mid + mlp_out)
+        return resid_post
+
+
 # @@NEXT@@
