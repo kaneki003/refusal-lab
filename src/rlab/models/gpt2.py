@@ -134,4 +134,48 @@ class TransformerBlock(nn.Module):
         return resid_post
 
 
-# @@NEXT@@
+class GPT2(HookedModel):
+    """GPT-2: token + position embeddings, N blocks, final LayerNorm, tied unembedding."""
+
+    def __init__(self, cfg=None):
+        super().__init__()
+        cfg = cfg if cfg is not None else GPT2Config()
+        self.cfg = cfg
+        self.W_E = nn.Parameter(torch.randn(cfg.vocab_size, cfg.d_model) * 0.02)    # [V, D]
+        self.W_pos = nn.Parameter(torch.randn(cfg.n_ctx, cfg.d_model) * 0.02)       # [n_ctx, D]
+        self.hook_embed = HookPoint()          # [B, T, D]  token embeddings
+        self.hook_pos_embed = HookPoint()      # [B, T, D]  position embeddings
+        self.hook_resid_embed = HookPoint()    # [B, T, D]  embed + pos_embed = stream entering block 0
+        self.blocks = nn.ModuleList([TransformerBlock(cfg) for _ in range(cfg.n_layer)])
+        self.ln_final = LayerNorm(cfg.d_model, cfg.eps)
+        self.setup_hooks()
+
+    def forward(self, tokens):
+        """tokens: LongTensor [B, T]  ->  logits: [B, T, V]."""
+        if tokens.dim() != 2:
+            raise ValueError(f"tokens must have shape [batch, seq], got {tuple(tokens.shape)}")
+        B, T = tokens.shape
+        if T > self.cfg.n_ctx:
+            raise ValueError(f"sequence length {T} is longer than n_ctx={self.cfg.n_ctx}")
+
+        embed = self.hook_embed(self.W_E[tokens])                                    # [B, T, D]
+        pos_embed = self.hook_pos_embed(self.W_pos[:T].unsqueeze(0).expand(B, T, -1))  # [B, T, D]
+        resid = self.hook_resid_embed(embed + pos_embed)                             # [B, T, D]
+
+        for block in self.blocks:
+            resid = block(resid)
+
+        x = self.ln_final(resid)                                                     # [B, T, D]
+        return x @ self.W_E.T                                                        # [B, T, V], tied
+
+    @classmethod
+    def from_pretrained(cls, name="gpt2"):
+        """Download Hugging Face GPT-2 weights and copy them into a fresh GPT2."""
+        from transformers import GPT2LMHeadModel
+
+        from rlab.models.loading import load_gpt2_weights
+
+        hf = GPT2LMHeadModel.from_pretrained(name, attn_implementation="eager")
+        model = cls(GPT2Config())
+        load_gpt2_weights(model, hf.state_dict())
+        return model.eval()
