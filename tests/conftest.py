@@ -23,3 +23,5 @@ def ours(hf_model):
     model = GPT2()
     load_gpt2_weights(model, hf_model.state_dict(), verbose=False)
     return model.eval()
+
+from qwen_fixtures import hf_qwen, ours_qwen, tiny_tok  # noqa: E402,F401  (Stage 3 fixtures)
