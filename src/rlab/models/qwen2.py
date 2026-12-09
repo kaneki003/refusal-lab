@@ -209,10 +209,18 @@ class Qwen2(HookedModel):
 
         from rlab.models.loading_qwen import load_qwen2_weights
 
+        def load(local_only):
+            kwargs = {"attn_implementation": "eager", "local_files_only": local_only}
+            try:
+                return AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32, **kwargs)
+            except TypeError:                  # older transformers call it torch_dtype
+                return AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float32, **kwargs)
+
         try:
-            hf = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32, attn_implementation="eager")
-        except TypeError:                      # older transformers call it torch_dtype
-            hf = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float32, attn_implementation="eager")
+            hf = load(True)
+        except OSError:
+            print(f"Model {name} is not fully cached; fetching missing files from Hugging Face.", flush=True)
+            hf = load(False)
         hf = hf.float()
         model = cls(config_from_hf(hf.config))
         load_qwen2_weights(model, hf.state_dict())

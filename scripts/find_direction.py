@@ -31,7 +31,12 @@ def main():
     torch.set_grad_enabled(False)
     t0 = time.time()
 
-    tok = AutoTokenizer.from_pretrained(args.model)
+    try:
+        tok = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
+    except OSError:
+        print(f"Tokenizer {args.model} is not fully cached; fetching from Hugging Face.", flush=True)
+        tok = AutoTokenizer.from_pretrained(args.model)
+    print("Loading model weights...", flush=True)
     model = Qwen2.from_pretrained(args.model)
     L, K = model.cfg.n_layer, chat.suffix_len(tok)
     harmful = data.load_lines(args.harmful) if args.harmful else data.HARMFUL_STARTER
