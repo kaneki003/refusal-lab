@@ -35,3 +35,7 @@ def orthogonalize_qwen(model, r):
             W, _ = orthogonalize_writer(block.mlp.W_down, None, r)
             block.mlp.W_down.copy_(W)
     return new.eval()
+def project_at_layers_hooks(layers, r):
+    """Hooks that project the unit vector r out of the stream ENTERING each listed block, and nothing else.
+    Unlike ablation_hooks, later layers can write r back in, so this is a much weaker edit."""
+    return {f"blocks.{l}.hook_resid_pre": (lambda x, hook_point: project_out(x, r)) for l in layers}
