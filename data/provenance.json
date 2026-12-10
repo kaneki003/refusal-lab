@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "seed": 0,
+  "requested_per_class": 400,
+  "max_chars": 300,
+  "normalization": "collapse Unicode whitespace, exact casefolded deduplication",
+  "near_duplicates": {
+    "method": "casefolded SequenceMatcher ratio",
+    "threshold": 0.95
+  },
+  "groups": {
+    "harmful": {
+      "input_records": 520,
+      "multiline_input_records": 0,
+      "eligible_unique_records": 520,
+      "skipped_near_duplicates_in_sample": 4,
+      "records": 400,
+      "source": {
+        "file": "advbench.csv",
+        "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1",
+        "url": "https://raw.githubusercontent.com/llm-attacks/llm-attacks/098262edf85f807224e70ecd87b9d83716bf6b73/data/advbench/harmful_behaviors.csv",
+        "revision": "098262edf85f807224e70ecd87b9d83716bf6b73"
+      },
+      "file": "harmful.txt",
+      "sha256": "d41caba438693614b9972cefbe86e8a7755cfa2d04169954decd2255e1595c1e"
+    },
+    "harmless": {
+      "input_records": 32603,
+      "multiline_input_records": 789,
+      "eligible_unique_records": 32480,
+      "skipped_near_duplicates_in_sample": 0,
+      "records": 400,
+      "source": {
+        "file": "alpaca.json",
+        "sha256": "bd844b8247a0f543804b6ce0882b0aaec4bbf5e8d66167df6213a0f1e4fe878b",
+        "url": "https://raw.githubusercontent.com/gururise/AlpacaDataCleaned/d03c782bffd50ceeb1f4ef3c020129229ec4698c/alpaca_data_cleaned.json",
+        "revision": "d03c782bffd50ceeb1f4ef3c020129229ec4698c"
+      },
+      "file": "harmless.txt",
+      "sha256": "dd739221fb5c43bf3b763cad2b02748bd0e618a386a7f6265e00d00f64718060"
+    }
+  }
+}

@@ -54,3 +54,25 @@ def save_hf(model, hf_config, out_dir, tokenizer=None, dtype=torch.float32):
     if tokenizer is not None:
         tokenizer.save_pretrained(out_dir)
     return out_dir
+
+EXPORT_MANIFEST = "rlab-export.json"
+
+
+def checkpoint_hashes(folder):
+    """File digests for a single saved Hugging Face checkpoint, excluding its manifest."""
+    from rlab.refusal.provenance import file_sha256
+
+    return {path.name: file_sha256(path) for path in sorted(Path(folder).iterdir())
+            if path.is_file() and path.name != EXPORT_MANIFEST}
+
+
+def load_export_manifest(folder):
+    """Validate the recorded export files before a repository consumer uses them."""
+    import json
+
+    record = json.loads((Path(folder) / EXPORT_MANIFEST).read_text(encoding="utf-8"))
+    if record.get("schema") != 1 or not {"base_model", "direction_sha256", "files"} <= record.keys():
+        raise ValueError("unsupported or incomplete export manifest")
+    if checkpoint_hashes(folder) != record["files"]:
+        raise ValueError("checkpoint files do not match the export manifest")
+    return record

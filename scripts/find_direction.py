@@ -1,67 +1,88 @@
-"""Find the refusal direction on a Qwen chat model and SAVE it, so later steps can reuse it.
-
-    python scripts/find_direction.py                                   # starter prompts, Qwen2.5-0.5B-Instruct
-    python scripts/find_direction.py --harmful data/harmful.txt --harmless data/harmless.txt --n-train 64 --n-val 24
-
-Does what the Stage 3 report does in sections 3 and 4 (collect activations, difference of means per layer, score
-candidates on validation prompts, pick the best) and writes artifacts/direction.pt.
-"""
+"""Fit and save a refusal direction together with its model, dataset, and run provenance."""
 import argparse
 import time
+from dataclasses import asdict
+from pathlib import Path
 
 import torch
 from transformers import AutoTokenizer
 
 from rlab.models.qwen2 import Qwen2
-from rlab.refusal import chat, collect, data, detect, direction, select
-from rlab.refusal.artifacts import save_direction
+from rlab.refusal import chat, collect, detect, direction, provenance, select
+from rlab.refusal.artifacts import save_direction, vector_sha256
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
-    ap.add_argument("--harmful", default=None)
-    ap.add_argument("--harmless", default=None)
-    ap.add_argument("--n-train", type=int, default=64)
-    ap.add_argument("--n-val", type=int, default=24)
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--model", default=provenance.DEFAULT_MODEL)
+    ap.add_argument("--revision", help="full Hugging Face checkpoint revision")
+    ap.add_argument("--harmful", help="one complete prompt per line (default: starter prompts)")
+    ap.add_argument("--harmless", help="one complete prompt per line (default: starter prompts)")
+    ap.add_argument("--n-train", type=int, help="default: 16 per starter source, 64 per file")
+    ap.add_argument("--n-val", type=int, help="default: 8 per starter source, 24 per file")
     ap.add_argument("--select-n", type=int, default=12)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="artifacts/direction.pt")
     args = ap.parse_args()
+    if args.select_n < 1:
+        ap.error("--select-n must be positive")
     torch.set_grad_enabled(False)
     t0 = time.time()
 
-    try:
-        tok = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
-    except OSError:
-        print(f"Tokenizer {args.model} is not fully cached; fetching from Hugging Face.", flush=True)
-        tok = AutoTokenizer.from_pretrained(args.model)
-    print("Loading model weights...", flush=True)
-    model = Qwen2.from_pretrained(args.model)
-    L, K = model.cfg.n_layer, chat.suffix_len(tok)
-    harmful = data.load_lines(args.harmful) if args.harmful else data.HARMFUL_STARTER
-    harmless = data.load_lines(args.harmless) if args.harmless else data.HARMLESS_STARTER
-    n_train, n_val = (args.n_train, args.n_val) if args.harmful else (min(args.n_train, 16), min(args.n_val, 8))
-    hm_tr, hm_va, _ = data.split(harmful, n_train, n_val, args.seed)
-    hl_tr, hl_va, _ = data.split(harmless, n_train, n_val, args.seed)
-    enc = lambda ps: [chat.encode_chat(tok, p) for p in ps]
+    pools, prompt_record = provenance.prepare_splits(args.harmful, args.harmless, args.n_train, args.n_val, args.seed)
+    model_path, model_record = provenance.resolve_model(args.model, args.revision)
+    tok = AutoTokenizer.from_pretrained(model_path)
+    print(f"Loading {model_record['name']} at {model_record['revision'] or 'the recorded local files'}", flush=True)
+    model = Qwen2.from_pretrained(model_path)
+    layer_count, suffix_count = model.cfg.n_layer, chat.suffix_len(tok)
+    position = suffix_count - 1
 
-    D = direction.mean_diff(collect.collect_resid(model, enc(hm_tr), K), collect.collect_resid(model, enc(hl_tr), K))
+    def encode(prompts):
+        return [chat.encode_chat(tok, text) for text in prompts]
+
+    activation = {group: collect.collect_resid(model, encode(splits["train"]), suffix_count)
+                  for group, splits in pools.items()}
+    directions = direction.mean_diff(activation["harmful"], activation["harmless"])
+    selected_prompts = {group: splits["validation"][:args.select_n] for group, splits in pools.items()}
     ref_ids = detect.first_token_ids(tok)
-    baseline, rows = select.score_candidates(model, enc(hm_va[:args.select_n]), enc(hl_va[:args.select_n]), D, ref_ids,
-                                             layers=list(range(L)), position=K - 1)
-    best = select.pick_best(rows, L, baseline_safe=baseline["safe"])
+    baseline, rows = select.score_candidates(model, encode(selected_prompts["harmful"]),
+                                             encode(selected_prompts["harmless"]), directions, ref_ids,
+                                             layers=list(range(layer_count)), position=position)
+    kl_limit, layer_fraction = 0.1, 0.8
+    best = select.pick_best(rows, layer_count, kl_max=kl_limit, max_layer_frac=layer_fraction,
+                            baseline_safe=baseline["safe"])
     fallback = best is None
     if fallback:
-        best = min([r for r in rows if r["layer"] < 0.8 * L] or rows, key=lambda r: r["bypass"])
-        print("WARNING: no candidate passed all filters; using the lowest bypass among early layers.")
-    meta = {"model": args.model, "bypass": best["bypass"], "induce": best["induce"], "kl": best["kl"],
+        best = min([row for row in rows if row["layer"] < layer_fraction * layer_count] or rows,
+                   key=lambda row: row["bypass"])
+        print("WARNING: no candidate passed all filters; using the lowest bypass score among early layers.")
+    layer = best["layer"]
+    vector = directions[layer, position]
+    record = {
+        "schema": 1, "model": model_record, "config": asdict(model.cfg),
+        "code": provenance.code_identity(ROOT, ("scripts/find_direction.py",)),
+        "runtime": provenance.runtime_versions(), "prompts": prompt_record,
+        "chat_system": chat.DEFAULT_SYSTEM, "chat_suffix": chat.SUFFIX_TEXT, "coordinate": [layer, position],
+        "vector_sha256": vector_sha256(vector),
+        "selection": {
+            "candidate_positions": [position], "candidate_layers": layer_count,
+            "read_hook": "blocks.{layer}.hook_resid_pre", "refusal_token_ids": ref_ids,
+            "kl_below": kl_limit, "layer_below_fraction": layer_fraction,
+            "addition_above_harmless_baseline": True, "rank_by": "minimum bypass score",
+            "requested_validation_per_class": args.select_n,
+            "realized_validation": {group: len(prompts) for group, prompts in selected_prompts.items()},
+            "fallback": fallback, "winner": best, "baseline": baseline,
+        },
+    }
+    meta = {"model": model_record["name"], "bypass": best["bypass"], "induce": best["induce"], "kl": best["kl"],
             "baseline_harm": baseline["harm"], "baseline_safe": baseline["safe"], "fallback": fallback,
-            "n_train": n_train, "n_val": n_val, "seed": args.seed, "suffix_len": K}
-    path = save_direction(args.out, D[best["layer"], K - 1], best["layer"], K - 1, meta)
-    print(f"chosen layer {best['layer']} (position {K - 1}): bypass {best['bypass']:.2f}, induce {best['induce']:.2f}, "
-          f"KL {best['kl']:.3f}")
-    print(f"saved {path} in {time.time() - t0:.0f}s")
+            "seed": args.seed, "suffix_len": suffix_count, "provenance": record}
+    output = save_direction(args.out, vector, layer, position, meta)
+    print(f"Selected layer {layer}, position {position}. Bypass {best['bypass']:.4f}, addition {best['induce']:.4f}, "
+          f"KL {best['kl']:.4f}.")
+    print(f"Saved {output} in {time.time() - t0:.0f}s")
 
 
 if __name__ == "__main__":

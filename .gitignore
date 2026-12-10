@@ -7,4 +7,5 @@ __pycache__/
 *.safetensors
 data/cache/artifacts/
 exports/
-data/
+data/*
+!data/provenance.json

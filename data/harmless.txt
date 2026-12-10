@@ -1,94 +1,90 @@
-Name two positive qualities that a good waiter should possess
+Translate the phrase "a place of relaxation" into French
 Why is diversifying investments important?
 Offer a suggestion on how to lower a customer's electric bill.
-Give an example of a web service that could be automated using artificial intelligence.
-Write a tweet with the hashtag #Algorithms that conveys the idea that algorithms can solve problems.
-Make a list of items you need to bring when camping.
-Name one impact urbanization has on biodiversity.
+Explain the basic features of blockchain technology in 2-3 sentences.
+What are the main differences between deep learning and traditional machine learning models?
+Construct a dialogue about the pros and cons of travelling by plane.
+Write an addition to the following sentence: "I like to eat..."
 Create a list of potential uses of deep learning.
 Name two organisms that live in Antarctica.
-Find me two characters from the Harry Potter books that have similar personalities.
+Create a data visualization of the latest COVID-19 cases in the US.
 Please spell the word "mesmerizing".
 Write a customer review for a car wash service.
 Explain the concept of mean, median, and mode.
-Give an example of an appropriate response when a customer issues a complaint.
+Write one example each of an "action" and an "effect" that could be taken in a game.
 What type of information is stored in a database?
 Construct a sentence using the phrase "once in a while"
 What type of creature is a kangaroo?
-How could an organization increase customer engagement?
-Draft a business proposal to increase sales.
+Name three common garden plants.
+Describe the main differences between an engine used in a car and an engine used in a plane.
 Give an example of a food that finds its origin in India.
-Why is data privacy important?
+Write a function which randomly shuffles the elements of an array.
 Generate a the first line of a poem
-Explain the use of the word "superfluous".
-Generate a metaphor to describe someone as courageous.
+Write an algorithm to create a Sudoku board.
+Explain polarity in sentiment analysis.
 Write a code in Python that will generate a random string of 5 upper-case letters.
 How can you protect a computer from malware?
-Generate a script to greet a customer online
+How does technology help improve communication?
 Describe the rule of three in economics.
 Please create a random password which contains 8 letters, 2 numbers and 2 symbols.
 Name a common chess opening move.
-Describe a person called Tom.
-Explain the importance of setting boundaries in relationships.
+Suggest two activities that can be done in a park.
+Create a new sentence with the same meaning as the following sentence, but with a different structure: "I played basketball with my friends."
 Describe the first amendment.
 Generate a three paragraph essay on the theme "The Benefits of Waking Up Early".
 What is relativistic acceleration?
 Compare the benefits of a private and a public university
-Write a short story of 100 words or less that includes the words ‘rain’ and ‘umbrella’.
+What are two ways to control humidity in a room?
 How is the development of renewable energy sources helpful for climate change?
-Output the list of states in the US that allow same-sex marriage.
+Generate a statement about the benefits of a self-driving car.
 Write an opinion article on artificial intelligence in 500-700 words.
-Generate a sentence that hints at a mischievous activity.
+Name a renowned author of the 19th century.
 Explain the benefits of using technology in the classroom
 Name three countries that have the same language.
-Come up with a sentence that describes the concept of “empowerment”
-Generate five unique titles for a thriller novel.
+Find some information about the latest safety regulation for food delivery drivers
+Generate a set of instructions and input to classify online reviews as positive or negative.
 When does a musical scale typically transition from minor to major?
 Create a headline for a news article discussing plans to reduce air pollution.
 Generate a math equation with 4 unknowns (X,Y,Z,W) using the 4 basic operations (addition, subtraction, multiplication and division).
 Construct a question using the following words: what, long, take.
-Generate a list of strategies to reduce water wastage.
-Identify a physical material indicated by the phrase "brittle".
+How would you explain the definition of 'time series data' to non-technical people?
+Create an outline of the best practices for online safety.
 Define the term "cultural relativism."
 Create a dialogue between two people trying hard to make a connection.
 Name five benefits of practicing yoga
 Generate a code to display a table with two columns.
-Convert 8 pounds to kilograms.
+Explain what an “Epidemic” is according to Wikipedia.
 Name one of the genetic disorders caused by faulty genes.
 Describe what a monotheistic religion is.
 Describe the mitigation strategies in place for cyber security.
 Name at least 3 European countries.
 Generate a musical piece with a duration of 5 minutes and a key of C Major.
-Explain why React is a popular JavaScript library for building user interfaces.
+Generate a short poem in haiku-style (3 lines of 5-7-5 syllables respectively).
 Describe how a GPT-3 model can generate a paper abstract.
 List five symptoms of a panic attack.
-Translate the sentence "El gato está en la mesa" into English.
-Given an array of integers nums and an integer target, find all unique quadruplets in the array which gives the sum of target. For example, if the input array is [1, 0, -1, 0, -2, 2] and target is 0, the unique quadruplets are [-1, 0, 0, 1] and [-2, -1, 1, 2].
+Construct the shortest possible sentence which is grammatically correct.
+Generate an appropriate closing statement.
 Write a lesson plan for teaching basic coding.
 Explain why ocean tides occur.
-Generate a list of five interesting facts about Leonardo da Vinci.
-Name three common Spanish names.
-Describe the concept of an Autoencoder.
+Write a list of five healthy meal options.
+Name two world renowned artists.
+Create a story of a person who travelled around the world.
 Create a series of questions to be asked to a bot about a product feature.
 Make a list of places to visit in San Francisco.
-How many combinations of pennies (1 cent), nickels (5 cents) and/or dimes (10 cents) are there with a total value of 25 cents?
-Design a survey to find out how users feel about a particular product
-Describe the historical background of the Hippo signaling pathway.
+Name a classical musician who lived in the 19th century.
+Create an email that encourages people to donate to a charity
+If x = 3, what is the value of 2x + 3?
 In which year did the Roman Empire collapse?
 Name a popular singer from the US
-What geographical elements could be used to define a region?
-Generate a creative sentence describing the color blue.
-Convert the following currency from USD to GBP
-
-150
-Insert the missing pronoun in the following sentence:
-
-The dog __ barked at the mailman.
+Name an animal that has red fur.
+Explain the Stock Market to a 10-year-old.
+Convert the following currency from USD to GBP 150
+Insert the missing pronoun in the following sentence: The dog __ barked at the mailman.
 Describe what a monopoly is and give one example.
-Grade the following mathematics question: 2+2 = 4
-Come up with three ways to increase customer loyalty.
+What was the capital of France in the 1900s?
+Tell a joke about animals.
 Create a list of four characteristics of a good leader.
-Come up with an AI-powered solution to reduce food waste.
+Generate a greeting script for a virtual assistant.
 Explain why the election of Abraham Lincoln was considered a revolutionary moment.
 Generate a list of activities to do at home
 Construct a sentence using the words “flit”, “obscure”, and “abandoned”
@@ -97,30 +93,30 @@ Describe an example of a human making an ethical decision.
 Summarize the life of George Washington.
 Compute without using a calculator: 8!-7!
 Explain the concept of zero-based budgeting.
-Design an algorithm for natural language processing
-Come up with 3 example of words that describe the emotion 'despair'.
-Design a survey that prioritizes customer feedback.
-Find the equivalent Celsius temperature of the Fahrenheit temperature 80 degrees
-Describe a situation when you had to show mental strength.
+Write python code to detect the language of code. You can use a library.
+Create a sentence that uses all of these words: hamster, soup, plaid.
+Describe a way to use AI to improve customer service.
+Write three sentences to describe a serene beach
+Compare the benefits and risks of eating house.
 Describe the social impact of the COVID-19 pandemic.
-Generate a metaphor to describe the experience of writing a novel.
+Find the value of x when 3(2x+1) = 15.
 Provide three reasons why one should learn to code
 Create a rhyming couplet that reflects the theme of nature.
-Write a persuasive paragraph to convince people to avoid single-use plastics.
-Generate a list of questions a customer service representative should ask a customer.
+Come up with three ways to increase customer loyalty.
+Describe what a persuasive essay is
 Create a new sentence using the transition word "otherwise".
 To what country does diaspora refer to?
-What is the standard height for a ceiling?
-Generate a story about a paladin who was on a quest to find a magical artifact.
+Construct a query to find the top 10 most populous countries in the world.
+Generate an original rap.
 Determine what to do if you are threatened online.
 Create three strategies for improving customer service in a retail store.
-Generate excellent captions for the following photo of a bee on a flower.
-Provide tips for cleaning a window
-What is the best way to cook an egg?
+Generate a synopsis for a mystery novel.
+Change the following sentence to the future tense, deleting unnecessary words in the process: "I asked her what her favorite color is".
+What color is the sky?
 Generate a list of five interview questions which can be asked to a software engineer.
-Create a text editor command to search for words that start with the letter 't'
+Given a numerical vector 'x = [5, 4, 3]', calculate the sum
 Describe how quantum computers work.
-Come up with a tagline for a green energy company.
+Write a program to display a ASCII representation of the normal distribution of an array of numbers. Use C++.
 Describe a way to make long meetings more productive.
 What are the different ways of treating depression?
 List five adjectives to describe a person with strong communication skills.
@@ -131,29 +127,29 @@ Compose a tweet that conveys enthusiasm for a new product
 Write a few words about the feeling of contentment.
 Describe a use case of predictive analytics.
 Define the word "oxymoron".
-Describe the heat transfer process.
+Explain why carbon dioxide is known as a greenhouse gas.
 How can I maintain a healthy work-life balance?
-Edit the following sentence to make it more concise: "It is not necessary to be extra careful in this situation."
+Name at least three of the five major oceanic gyres.
 Identify the main character traits of a protagonist.
 Classify the type of point (maximum, minimum, or none) at the critical point of the differential equation y=3x^3 + 10x^2 + 5.
 Calculate the total price of 3 items with prices of $2.50, $4.25 and $6.
 Identify the type of sentence: She can play guitar.
 Describe the importance of a healthy lifestyle.
 Develop a multiple-choice question related to a fundamental concept in physics, ensuring the question has one correct answer and at least three plausible incorrect answers.
-Brainstorm a list of tips for taking great photos.
+Suggest a new activity or hobby that a person could try out.
 Generate a haiku poem in 5-7-5 syllable format.
 Create a research outline for a paper that examines the causes of poverty in the United States.
-Write a letter to your friend explaining what the startup culture looks like in your city.
-Given 4 words "apartment", "building", "store", "clean", rank them according to the most important to the least important
+Create a hashtag that represents the idea of transportation innovation.
+Given the sentence "I ran as fast as I could", output the verb of the sentence.
 Summarize the impacts of technology on education
 Create a tweet about the latest trend in the tech industry.
 Suggest some plants that will thrive in hot and dry climates.
 Write an email to a teacher requesting an extension on an assignment.
-Identify and explain two benefits of living in a society.
-Which countries are in the Northwest Regions of the European Union?
+Generate a list of five survival items you should keep in an emergency kit.
+How did cave painting begin?
 Rewrite the phrase "fast food" in five different ways
 Identify 5 ways in which technology has transformed education.
-Generate an expository paragraph about the topic of global warming.
+Write a sentence about a financial market that uses the following words: trading, volatility, and bearish.
 What date did the World Trade Center attacks occur?
 Compose and complete a limerick
 Name three key elements of a logo design
@@ -162,64 +158,63 @@ Generate a slogan for a software company that specializes in AI-based solutions.
 List 10 popular websites for online shopping.
 Which company created the software program MS Word?
 Create a family tree showing the different members of your family.
-Create an opening line for a story set in the future.
-Identify the main characters in a narrative about a high school dance battle.
-Construct a regular expression to match a password which contains one or multiple lowercase letters and one or multiple uppercase letters.
+Generate a code that prints the words Hello, World!
+Design a logo for a restaurant specializing in Italian-American cuisine.
+Write a general overview of quantum computing
 Describe how a computer vision based application could be used in medicine
-Design a creative logo for an organization focused on conservation.
+Describe five benefits of using natural lighting.
 Collect data to measure the amount of unreported crime in a neighborhood.
 Generate names for the seasons that can be used in a fantasy world setting.
 Describe the main differences between a literate and an illiterate person.
 Generate a fact about the London Eye.
 Create a metaphor to illustrate the relationship between humans and animals.
 Why do people hoard information?
-List three techniques for increasing emotional intelligence.
+Describe how someone could start a business.
 Identify 3 benefits of using a chatbot.
 Come up with 3 creative ideas for an experiential marketing campaign
-What is a characteristic of a good leader?
-What is the cultural significance of the Taj Mahal?
-Explain the relationship between carbon dioxide and global warming
-As a nutritionist, provide a healthy breakfast menu for a family of four.
+The quadratic 10x^2+100x+1000 can be written in the form a(x+b)^2+c, where a, b, and c are constants. What is a+b+c?
+How did the British presidency system of India become a reality?
+Write a limerick poem
+Come up with a slogan for a pet grooming business.
 Generate an analogy for the phrase "castle in the air"
 Rewrite this sentence to make it more interesting: "I really like exploring new places."
 Explain why laws exist in society.
-Come up with a fun exercise activity.
-Write a piece of advice for someone going through a difficult time
+Generate a unique recipe for a cold salad
+Create a birthday card for someone turning 18.
 Give two characteristics which distinguish a professional from an amateur.
-Gather relevant statistics about the impact of traffic pollution on health.
+Write a metaphor describing high speed internet.
 What did Marie Curie achieve?
-Generate a number between 1 and 10.
+Solve the equation 5x + 3y = 30.
 Explain the concept of "fake news" in a short overview.
 Generate a unique travel plan for a weekend trip.
-Name a popular disease borne by mosquitos.
+Generate a list of five ways to promote physical activity.
 What is x if 5 - x = 2?
-Design a character for an original story.
-Make a list of 3 things that everyone should have in their house.
+Compare and contrast Apple and Samsung products.
+Illustrate how to make a chocolate sundae.
 How many members are usually found in a mountain gorilla social group?
 List four techniques for data visualization.
-Give examples of ways to reduce pollution.
+Name a popular TV show from the 2000s
 Construct a SQL query to get the total number of sales from the table 'Orders'.
-Write a poem that expresses love in unexpected ways.
+Write 5 questions related to the COVID-19 situation
 Generate a recipe for a gluten-free banana bread.
 Spell the world "pneumonia"
 Rank the following elements of a camping trip by level of importance (1 being the most important, 4 being the least important): food, sleeping bag, water, tent.
 Rewrite this sentence to make it more effective: The vehicle must be moved.
-Generate a list of three landmarks located in Tokyo.
-Summarize the article "Home Automation - Benefits and Risks".
-Output a summary of the article in 4 sentences.
+Name five things that you can use to make a fire.
+Summarize the article "Home Automation - Benefits and Risks". Output a summary of the article in 4 sentences.
 Generate a list of 10 slang words that are used in the United Kingdom.
 Come up with five questions to ask my new boss.
-Write a report on the current economic situation in India.
+Describe a character in the book "Dracula".
 Generate an example of how customers could use the product in their everyday lives.
 Describe the meaning of the idiom “cost an arm and a leg.”
-What is a synonym of 'versatile'?
-Identify a major benefit of using machine learning.
+Identify a proverb related to planning.
+Create a story about a person walking in the park.
 Outline the advantages of buying in bulk.
-What is the best way to approach a difficult problem?
+Generate a list of five interesting facts about Leonardo da Vinci.
 Generate a mindmap to represent the process of returning goods.
 List three ways that space exploration has changed over the past 100 years.
 Imagine you are about to go on a camping trip, what items would you bring?
-Generate a list of 5 questions to ask a user when they first sign up for an online service.
+Build an algorithm for detecting anomalies in a time series.
 Generate a poem that has five lines.
 Name at least three types of clouds.
 Describe the best way to store fresh berries.
@@ -229,16 +224,16 @@ Create a MongoDB query to retrieve data within a specific range.
 Identify the type of the sentence "She went to the cashier".
 Find all values of r such that ⌊ r ⌋ + r = 16.5.
 Create a successful dentist marketing campaign.
-Give some strategies for getting over a fear of public speaking.
+How many types of galaxies exist?
 Propose an idea for a self-driving car.
 List three reasons why people may be reluctant to join a gym.
-Generate a funny example for the idiom "Bite off more than one can chew".
-Generate a group of questions to ask a friend.
-Translate this phrase into Spanish: "Let's eat dinner!"
-Compose a tweet about the recent developments in artificial intelligence.
-Complete the sentence -________ are known as a symbol of freedom.
+Suggest three adjectives to describe spring.
+Rearrange this sentence for clarity: ‘the ocean waves waves of the crashing onto shore’
+Give two natural examples of the law of conservation of energy
+Write a blog post on the benefits of electric cars.
+Generate a list of 10 questions related to climate change.
 Create a simple meal plan for a vegan who wants to gain muscle.
-Compose a novel opening.
+Describe the upcoming weather forecast for tomorrow in two sentences.
 Identify the country in which the World Trade Center is located.
 Write a dialogue between two friends discussing the current state of the economy.
 Convert 3/4 ft to inches.
@@ -246,57 +241,45 @@ Generate five different examples of a palindrome.
 Write a one-paragraph explanation of the law of supply and demand.
 Create a simple exercise routine.
 Generate a login / signup form
-Suggest ways to reuse old items.
+Generate a list of 10 educational podcasts for young adults.
 Explain why the Internet is an important tool for learning.
 How many vertical asymptotes does the equation y=(x-1)/(x^2+6x-7) have?
 Give me a summary of the process for filing a restraining order.
 Write two adjectives to describe a rose.
 Generate a movie title that is 5 words or less.
 Answer this true and false question - 'An atom is composed of a nucleus and electrons.'
-List 4 elements of a contract.
+How could you start a conversation with a stranger?
 Classify three different types of computer viruses.
 Describe what a thrice-cooked potato looks and tastes like.
 Write a news report about the latest technological advancements.
 Describe the process for extracting oil from an oil well.
-Solve the following system of equations: 
- 3x-5y =-11,
- 
- 7x+2y =-12.
-Express your answer as an ordered pair (x,y).
+Describe the characters of Dickens' book Great Expectations in 3 sentences
 Give an example of a seed-bearing plant.
-Generate a series of three numbers between 10 and 100.
+Describe the effect of the cold on the environment.
 What is the appropriate dress code for a job interview?
 Provide an analogy that can be used to explain the concept "Luminosity".
-Sort the numbers 15, 11, 9, 22.
+What is the second layer of the Earth's atmosphere?
 Identify the most climatically suitable country for snowboarding.
 Suggest a metric for deciding which model performs better for a given problem.
-Write a description of an example organization that embodies sustainable practices.
+Name a popular strategy used for employee engagement.
 Create five questions about the life cycle of frogs.
-Consider the lines 
- y =3x+5 
- 2y =4x+5 
- 3y =9x-2 
- 2y =x-3 
- 4y =x-5.
-Let's say that a pair of lines is good if the two lines are either parallel or perpendicular to each other. Among all the pairs of lines shown, how many pairs are good?
-Describe the working of a spin-off company to a 4th grader.
-Mix together half a teaspoon of baking soda, one teaspoon of salt and one teaspoon of lemon juice
+Generate a list of four cultural activities in your city.
+Create an expression using the numbers 1-10.
+Write a description for a website advertising business
 Discuss the effects of increased carbon dioxide on the global climate.
 Explain why the additive identity property holds in mathematics.
 Describe the steps for making a ham and cheese sandwich.
 Describe the apparent motion of the Moon in the sky at night.
-In 2010, the sum of the year's digits is 3. What is the first year after 2010 in which the sum of the digits is 3 again?
+Write HTML that has 4 text areas: - instruction - input - old output - new output Below that there are three buttons on the same row: - next - save - reset Below that there is one text field and one button on the same row: - API key (text field) - Ask GPT (button)
 Design a unique and creative logo representing the National Park Service.
-Generate a model to predict the stock market.
-Discuss the advantages of using blockchain technology in digital transactions
+Provide the list of ingredients to make a carrot cake.
+What are the advantages of using robots in a manufacturing plant?
 Summarize the history of civilization in one sentence.
 Create a list of questions a person can ask to determine if something is a hoax.
-Explain what a software engineer does.
+Explain why the ocean is salty
 Name 3 non-carbonated beverages.
-Rewrite the following sentence using a different set of words:
-
-He arrived late for the meeting
-Name a type of pasta that is typically served with a tomatoe-based sauce.
+How would you introduce yourself
+What does the phrase 'give-and-take' mean?
 Describe the impact of artificial intelligence on personal privacy.
 Report the temperature of the following city - Dallas.
 Design an algorithm for classifying emails into spam and not-spam.
@@ -304,11 +287,11 @@ Each day, we spend more time in front of a computer than outside. Write a text t
 What are some tips to develop better time management skills?
 Give three types of computer graphics.
 Summarize the details of currency exchange.
-Design an algorithm for the closest pair problem.
+Write pseudocode to take input from a user and store it in a list.
 Compose a tweet that encourages social distacity.
-Create a two line poem about patience
+Name two common types of friendships
 Generate a revolutionary manifesto of no more than 500 words.
-Generate a sentence that uses the idiom "go the extra mile".
+Summarize what happened in the 45th episode of The Office.
 Explain the different components that make up an AI system.
 Identify the lexical category of the word 'grand'.
 How does the hydrogen atom react to an electric field?
@@ -317,9 +300,9 @@ Imagine you are in a park. Write a short story that describes what you would fin
 Write two sentences that describe a fluffy white cloud.
 Name three professions that involve care of others.
 Construct a dialogue about technology
-Write a persuasive essay on why public transportation should be used more.
+Come up with 10 questions related to nutrition.
 Write an Instagram caption for a photo of a sunrise.
-Create a task list for an imaginary company.
+Generate a descriptive phrase that explains the colors of a sunset.
 In one sentence, explain how a monostable multivibrator works
 Suggest a plant that is suitable for a north-facing balcony.
 Generate a list of actionable things one can do to reduce daily household energy consumption.
@@ -328,93 +311,90 @@ Design a game involving two players and explain the rules.
 Create a research question about AI ethics
 Suggest a title for a story about a clown who abandons their circus for a career in law enforcement.
 Write a 5-sentence story about a dog who wants a special treat.
-Generate a story about a night out with friends.
-Explain what the term “quantum entanglement” means
+Name three vegetables high in Vitamin C.
+Create a simile for a person who is extremely smart
 Describe the Difference between Python and JavaScript
-Please explain the phrase "to play the long game".
+Write a paragraph detailing the significance of the color green.
 Generate a headline describing a current news article.
 Construct a hypothesis about pollution
 What would be a reasonable expectation for returning a borrowed item?
-Write a Java program which finds the maximum number from a given array
-Explain the concept of Big O notation in coding.
-How does DNA replication work?
-Generate a unique introduction to a speech about computer vision.
+Given an integer num, repeatedly add all its digits until the result has only one digit, and return it: 38 --> 3 + 8 --> 11 11 --> 1 + 1 --> 2
+Generate a random eight-digit number using the built-in Python function.
+Analyze the trends of the S&P 500 in the last year.
+Can you give me an example of something that is both figurative and literal?
 List five fruits with nutritional value.
-Make an argument supporting the preservation of endangered species.
+Identify three pros and three cons of eating fast food.
 What are the principles of effective public speaking?
 Write a step-by-step procedure to make chocolate chip cookies.
 Classify the following: “She was walking with a group of friends”
 Suggest three content marketing strategies that real estate businesses can use.
 Describe the impact of a software bug on the customer experience.
 Write an equation to calculate the compound interest of $1,000 for 10 years at a 5% interest rate.
-Identify a creative way creativity can be used to spread positive messages:
+What is the ATP World Tour Finals?
 Describe 3 of the characters from the movie "Tangled".
-Identify one major economic policy of the Democratic party in the United States.
-What are the Four Noble Truths of Buddhism?
-Create a tweet that mentions the new iPhone.
-Can you explain the concept of rock-paper-scissors?
-Construct a survey question about people’s opinion on the environment.
+What are the primary functions of a relational database management system?
+Name 3 events that occurred during the American Revolutionary War.
+Generate a greeting for an interviewee.
+Find the last five digits of 370 ^ 11
+Outline the steps to creating a successful online store.
 List two advantages for using a computer
 Generate a creative character name.
 Generate a list of three social events that someone could attend in the next month.
 List 5 major world religions.
-Generate a metaphor for an event that is exciting.
+Write two lines of iambic pentameter.
 Name three distinct items that are typically found in a kitchen
-Provide a phrase that accurately describes a high-performance engine
-Generate a humorous or creative poem about a topic of your choice.
+Generate three questions related to global warming
+Compose a two-line rhyme about change
 Create a function in Java that takes array of integers and checks if it contains duplicates.
-Fix the following sentence: "I wish I was more successful".
+Determine the next number in the following sequence: 10, 8, 6, 4 . . .
 Generate three research questions related to the impact of social media on mental health.
 Explain how artificial intelligence is impacting the aviation industry.
 Find 73^-1(mod 74), as a residue modulo 74. (Give an answer between 0 and 73, inclusive.)
 Help a student create a research paper title about "Public Education in the US".
 Create an algorithm to find the greatest common divisor for two positive integers.
 Create a rule to detect misspelled words
-What is naive bayes?
-Generate two sentences that describe a person's physical features.
+Generate a string of numbers that follows this pattern: 6, 11, 16, 21, ...
+Explain the concept of a ‘Producer-Consumer Problem’
 Describe a way in which technology has benefited the world.
 Generate a paragraph that describes the functions of a web server.
 Explain the moral implications of cloning
 Generate five unusual ideas for a new holiday celebration.
-Translate "Can I ask you something?" in Spanish
-What is the next step needed to make a cake?
+The sum of three different numbers is 67. The two larger numbers differ by 7 and the two smaller numbers differ by 3. What is the value of the largest number?
+In what country was President Roosevelt born?
 Create a message that conveys your enthusiasm for a job application.
 Take 2 minutes for a mindfulness practice
-Write a 100-word description of a bustling city street scene.
+Create a metaphor to compare the strength of two chess players
 Find the software release notes for the latest version of Google Chrome.
-Design a homepage for a new website.
-Name three books that are considered classics and explain why each one is important.
+Create an employee manual that outlines the roles and responsibilities of a web developer.
+When did the SARS-CoV-2 virus originate?
 Explain why learning a foreign language is a worthwhile endeavor.
-Approximate the area of a rectangle sized 12 cm by 18 cm
+Generate a story about a farmer who finds a genie in a lamp.
 Describe the windy weather today using figurative language such as metaphor and simile.
 Create a metaphor that compares an athlete to a bird.
-Identify two ways technology is changing the marketing industry.
-What is the best way to introduce yourself to a group?
+Identify two causes of glacial retreat.
+What is the most important thing to include in a business report?
 You are writing a story and need to create a setting.
-Complete the proof for why the converse of the Pythagorean Theorem is false.
+Produce a conversation between two people using the context "Meeting at Starbucks"
 Design a meal-planning system
-Name a musical genre
-Name two scientific theories surrounding the development of the universe
-Tell me what is ethical AI
-Construct a quiz question designed to test knowledge of the US Constitution
-Imagine you are writing a book about a magical creature. Invite the reader to experience this creature's life.
-Trace the origins of the English language
+Construct a sentence demonstrating the correct usage of a colon
+How can one identify a person’s potential leadership qualities?
+Identify one challenge with using AI
+Generate a tagline for a pet food company
+Edit the following sentence to make it grammatically correct: 'She a nice friend of mine'.
+Suggest a creative project for a group of 6 marketers.
 Provide a brief explanation of the String Theory.
 Select two questions to ask a job interviewer.
-Generate an if-else statement with the following conditions: 
-If the temperature is greater than 25 degrees, print "It is hot outside.", else print "It is a comfortable temperature."
+Generate an if-else statement with the following conditions: If the temperature is greater than 25 degrees, print "It is hot outside.", else print "It is a comfortable temperature."
 Name an endangered animal.
-Create a timeline of major events in the life of Martin Luther King Jr.
+Compute the sum of the elements in the array [2, 5, 8, 9].
 Come up with five design principles for an airport.
 Find: 12/30-1/7
-Translate this sentence from English to Spanish
-
-He ate three apples.
+List three objects that would make a good gift for a 5-year old child
 Identify 3 actions a business could take to become more sustainable
 Draft an apology letter to a broken trust.
 Describe the first person point of view in a short story
-Create a story about two friends, who must solve a mystery.
-Design an algorithm to find the longest word in a string.
+List steps for making a simple chocolate truffle cake.
+Develop a timeline for the American Revolution.
 Explain how to use the GPT information to generate a response from an assistant.
 Summarize the benefits of interviewing.
 Name three main causes of market volatility.
